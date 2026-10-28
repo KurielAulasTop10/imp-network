@@ -1,8 +1,8 @@
-# Império Network — Astro Migration
+# Império Network
 
 ## Project Overview
 
-Portuguese gaming/tech/anime news portal migrated from Next.js to Astro.
+Portuguese gaming/tech/anime news portal in Astro.
 
 - **Site**: https://imperionetwork.fr
 - **Language**: Portuguese (pt-BR)
@@ -56,7 +56,7 @@ legacy-source/      # Original Next.js app (reference only, NOT compiled)
 - `/search` — Client-side search with Prismic filter
 - `/contato`, `/sobre`, `/privacy`, `/review-policy`, `/goty`, `/gamescom` — Static content pages
 - `/rss.xml` — RSS feed
-- `/api/generate-ai` — OpenAI + Prismic write (POST)
+- `/api/generate-ai` — Vercel AI Gateway + Prismic write (POST)
 - `/api/revalidate` — Cache revalidation webhook (POST)
 - `/api/preview` — Prismic preview redirect (GET)
 - `/api/exit-preview` — Exit preview mode (GET)
@@ -85,7 +85,7 @@ anime, cinema, grátis, notícia, guia, nintendo, pc, playstation, xbox, mobile,
 - **Cookie Consent**: cookieinfoscript.com
 - **Accessibility**: sienna-accessibility CDN
 - **IGDB**: Twitch API for game release data (env: `IGDB_ID`, `IGDB_SECRET`)
-- **OpenAI**: Via electronhub proxy for AI summaries (env: `OPENAI_API_KEY`)
+- **Vercel AI Gateway**: For AI summaries via `openai` client pointed at `https://ai-gateway.vercel.sh/v1` (env: `AI_GATEWAY_API_KEY`)
 - **Prismic Write**: For AI-generated content (env: `PRISMIC_WRITE_TOKEN`, `PRISMIC_ACCESS_TOKEN`)
 
 ## Environment Variables
@@ -95,7 +95,7 @@ PRISMIC_ACCESS_TOKEN=
 PRISMIC_WRITE_TOKEN=
 IGDB_ID=
 IGDB_SECRET=
-OPENAI_API_KEY=
+AI_GATEWAY_API_KEY=
 ```
 
 ## Conventions

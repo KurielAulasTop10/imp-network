@@ -36,5 +36,4 @@ next-env.d.ts
 .vscode
 .idea
 
-# legacy source (reference only)
-/legacy-source/node_modules/
+.directory

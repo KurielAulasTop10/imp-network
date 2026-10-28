@@ -24,12 +24,12 @@ export const POST: APIRoute = async ({ request }) => {
 	}
 
 	const client = new OpenAI({
-		baseURL: "https://api.electronhub.ai",
-		apiKey: import.meta.env.OPENAI_API_KEY,
+		baseURL: "https://ai-gateway.vercel.sh/v1",
+		apiKey: import.meta.env.AI_GATEWAY_API_KEY,
 	});
 
 	const completionSEO = await client.chat.completions.create({
-		model: "gemini-2.5-flash-lite",
+		model: "mistral/mistral-nemo",
 		messages: [
 			{
 				role: "system",
@@ -43,7 +43,7 @@ export const POST: APIRoute = async ({ request }) => {
 	let completionResume: ChatCompletion | undefined;
 	if (!SEOOnly) {
 		completionResume = await client.chat.completions.create({
-			model: "gemini-2.5-flash-lite",
+			model: "mistral/mistral-nemo",
 			messages: [
 				{
 					role: "system",
