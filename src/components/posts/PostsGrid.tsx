@@ -75,6 +75,7 @@ export default function PostsGrid({
 
 	return (
 		<section ref={topRef} className="flex scroll-mt-28 flex-col gap-10">
+			<h2 className="sr-only">Matérias</h2>
 			{isLoading ? (
 				<PostsGridSkeleton />
 			) : posts.length >= 1 ? (

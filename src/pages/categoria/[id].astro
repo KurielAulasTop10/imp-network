@@ -2,16 +2,21 @@
 import CategoryPageContent from "@/components/CategoryPageContent";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { createClient } from "@/prismicio";
+import { findCategory } from "@/utils/find-category";
 
 const { id } = Astro.params;
+const decodedId = decodeURI(id || "");
 
-function capitalizeFirstLetter(string: string) {
-	return string.charAt(0).toUpperCase() + string.slice(1);
-}
+const category = findCategory(decodedId);
+const tagName =
+	category?.tag ??
+	decodedId.charAt(0).toUpperCase() + decodedId.slice(1);
+const label = category?.label ?? tagName;
 
-const tagName = capitalizeFirstLetter(decodeURI(id || ""))
-	.replace("Pc", "PC")
-	.replace("Playstation", "PlayStation");
+const sortParam = Astro.url.searchParams.get("ordem");
+const initialSort = sortParam === "antigos" ? "antigos" : "recentes";
+const initialPage = Math.max(1, Number(Astro.url.searchParams.get("page")) || 1);
+const initialFilter = Astro.url.searchParams.get("tag") ?? "";
 
 const client = createClient();
 const [allPosts, allAuthors] = await Promise.all([
@@ -27,8 +32,25 @@ const [allPosts, allAuthors] = await Promise.all([
 const authorsMap = new Map(allAuthors.map((a) => [a.uid, a]));
 ---
 
-<BaseLayout title={`Categoria de ${id} - Império Network`}>
-	<div class="mt-10 px-5">
-		<CategoryPageContent client:idle allPosts={allPosts} authorsMap={authorsMap} />
+<BaseLayout
+	title={`${label} - Império Network`}
+	description={category?.description}
+>
+	<div class="mx-auto mt-10 w-full max-w-350 px-5">
+		<header class="mb-8 border-b border-rule pb-6">
+			<p class="text-xs uppercase tracking-[0.14em] text-brand-soft">Categoria</p>
+			<h1 class="mt-2 text-4xl font-bold text-ink">{label}</h1>
+			{category && <p class="mt-3 max-w-[60ch] text-ink-2">{category.description}</p>}
+			<p class="mt-3 text-sm tabular-nums text-ink-2">{allPosts.length} matérias</p>
+		</header>
+		<CategoryPageContent
+			client:idle
+			allPosts={allPosts}
+			authorsMap={authorsMap}
+			currentTag={tagName}
+			initialPage={initialPage}
+			initialSort={initialSort}
+			initialFilter={initialFilter}
+		/>
 	</div>
 </BaseLayout>

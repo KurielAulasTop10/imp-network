@@ -1,98 +1,106 @@
 "use client";
 
-import { filter } from "@prismicio/client";
 import { useEffect, useState } from "react";
+import { RiSearchLine } from "react-icons/ri";
 import PostsGrid from "@/components/posts/PostsGrid";
 import PostsGridSkeleton from "@/components/posts/posts-grid-skeleton";
-import { createClient } from "@/prismicio";
 import type { AuthorDocument, PostDocument } from "@/prismicio-types";
 
-const PAGE_SIZE = 21;
+const EMPTY_AUTHORS = new Map<string, AuthorDocument>();
+
+interface SearchResponse {
+	posts: PostDocument[];
+	total: number;
+	totalPages: number;
+}
 
 export default function SearchContent() {
-	const [currentPage, setCurrentPage] = useState<number>(1);
-	const [posts, setPosts] = useState<PostDocument[]>([]);
-	const [totalPages, setTotalPages] = useState(1);
-	const [loading, setLoading] = useState(true);
-	const [authorsMap, setAuthorsMap] = useState<Map<string, AuthorDocument>>(
-		new Map(),
+	const [q] = useState(
+		() => new URLSearchParams(window.location.search).get("q")?.trim() ?? "",
 	);
-
-	const searchParams = new URLSearchParams(
-		typeof window !== "undefined" ? window.location.search : "",
-	);
-	const q = searchParams.get("q")?.trim() || null;
+	const [currentPage, setCurrentPage] = useState(1);
+	const [result, setResult] = useState<SearchResponse | null>(null);
+	const [failed, setFailed] = useState(false);
 
 	useEffect(() => {
-		if (!q) {
-			setPosts([]);
-			setTotalPages(1);
-			setLoading(false);
-			return;
-		}
-
-		let cancelled = false;
-		setLoading(true);
-		const fetchPosts = async () => {
-			const client = createClient();
-			const [results, authors] = await Promise.all([
-				client.getByType("post", {
-					page: currentPage,
-					pageSize: PAGE_SIZE,
-					orderings: { field: "my.post.data", direction: "desc" },
-					filters: [filter.fulltext("my.post.titulo", q)],
-					fetchLinks: ["author.avatar", "author.banner", "author.descricao"],
-				}),
-				client.getAllByType("author"),
-			]);
-			if (cancelled) return;
-			setPosts(results.results as PostDocument[]);
-			setTotalPages(Math.max(1, results.total_pages));
-			setAuthorsMap(
-				new Map(
-					authors
-						.filter((a): a is typeof a & { uid: string } => a.uid !== null)
-						.map((a) => [a.uid, a as unknown as AuthorDocument]),
-				),
-			);
-			setLoading(false);
-		};
-
-		fetchPosts().catch(() => {
-			if (cancelled) return;
-			setPosts([]);
-			setLoading(false);
-		});
-		return () => {
-			cancelled = true;
-		};
+		if (!q) return;
+		const controller = new AbortController();
+		setResult(null);
+		setFailed(false);
+		fetch(`/api/search?q=${encodeURIComponent(q)}&page=${currentPage}`, {
+			signal: controller.signal,
+		})
+			.then((res) => {
+				if (!res.ok) throw new Error("search_failed");
+				return res.json() as Promise<SearchResponse>;
+			})
+			.then(setResult)
+			.catch((err) => {
+				if (err.name !== "AbortError") setFailed(true);
+			});
+		return () => controller.abort();
 	}, [q, currentPage]);
 
-	if (loading) {
-		return (
-			<div className="mt-10 px-5">
-				<PostsGridSkeleton />
-			</div>
-		);
-	}
-
-	if (!q) {
-		return (
-			<p className="mt-10 px-5 py-16 text-center text-ink-2">
-				Digite um termo na busca para encontrar matérias.
-			</p>
-		);
-	}
-
 	return (
-		<div className="mt-10 px-5">
-			<PostsGrid
-				posts={posts}
-				currentPage={currentPage}
-				totalPages={totalPages}
-				onPageChange={setCurrentPage}
-				authorsMap={authorsMap}
-			/>
+		<div className="mx-auto mt-10 w-full max-w-350 px-5">
+			<h1 className="mb-6 font-bold text-3xl text-ink wrap-anywhere">
+				{q ? (
+					<>
+						Resultados para <span className="text-brand-soft">“{q}”</span>
+					</>
+				) : (
+					"Pesquisar"
+				)}
+			</h1>
+
+			<form
+				action="/search"
+				method="get"
+				role="search"
+				className="mb-8 flex max-w-xl items-center gap-2 border border-rule bg-surface-2 px-3 focus-within:border-brand"
+			>
+				<RiSearchLine aria-hidden="true" className="size-5 text-ink-2" />
+				<input
+					type="search"
+					name="q"
+					defaultValue={q}
+					placeholder="Buscar em títulos, textos e categorias"
+					aria-label="Pesquisar no site"
+					className="h-12 w-full bg-transparent text-ink placeholder:text-ink-2 focus:outline-none"
+				/>
+				<button
+					type="submit"
+					className="h-9 shrink-0 cursor-pointer bg-brand-deep px-4 font-semibold text-ink text-sm transition-colors duration-200 ease-out hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none"
+				>
+					Buscar
+				</button>
+			</form>
+
+			{!q ? (
+				<p className="py-12 text-ink-2">
+					Digite um termo para encontrar matérias por título, conteúdo ou
+					categoria.
+				</p>
+			) : failed ? (
+				<p className="py-12 text-ink-2">
+					Não foi possível buscar agora. Tente novamente em instantes.
+				</p>
+			) : !result ? (
+				<PostsGridSkeleton />
+			) : (
+				<>
+					<p className="mb-6 text-ink-2 text-sm" aria-live="polite">
+						{result.total} {result.total === 1 ? "resultado" : "resultados"}
+					</p>
+					<PostsGrid
+						posts={result.posts}
+						currentPage={currentPage}
+						totalPages={result.totalPages}
+						onPageChange={setCurrentPage}
+						authorsMap={EMPTY_AUTHORS}
+					/>
+				</>
+			)}
 		</div>
 	);
 }

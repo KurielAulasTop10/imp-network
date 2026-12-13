@@ -6,22 +6,23 @@ import {
 	RiArrowDownSLine,
 	RiCloseLine,
 	RiMenuFill,
-	RiRssFill,
 	RiSearchLine,
 } from "react-icons/ri";
+import SearchOverlay from "@/components/search-overlay";
 
 type NavChild = { label: string; href: string };
-type NavItem = { label: string; href?: string; children?: NavChild[] };
+type NavItem = {
+	label: string;
+	href?: string;
+	highlight?: boolean;
+	children?: NavChild[];
+};
 
 const SECTIONS: NavItem[] = [
-	{
-		label: "Games",
-		children: [
-			{ label: "Notícias", href: "/categoria/notícia" },
-			{ label: "Guias", href: "/categoria/guia" },
-			{ label: "Grátis", href: "/categoria/grátis" },
-		],
-	},
+	{ label: "Notícias", href: "/categoria/notícia" },
+	{ label: "Grátis", href: "/categoria/grátis", highlight: true },
+	{ label: "Reviews", href: "/categoria/review" },
+	{ label: "Guias", href: "/categoria/guia" },
 	{
 		label: "Plataformas",
 		children: [
@@ -32,15 +33,14 @@ const SECTIONS: NavItem[] = [
 			{ label: "Mobile", href: "/categoria/mobile" },
 		],
 	},
-	{ label: "Reviews", href: "/categoria/review" },
-	{ label: "Animes", href: "/categoria/anime" },
-	{ label: "Cinema", href: "/categoria/cinema" },
-	{ label: "Tech", href: "/categoria/tech" },
-];
-
-const INSTITUTIONAL: NavChild[] = [
-	{ label: "Sobre", href: "/sobre" },
-	{ label: "Contato", href: "/contato" },
+	{
+		label: "Mais",
+		children: [
+			{ label: "Animes", href: "/categoria/anime" },
+			{ label: "Cinema", href: "/categoria/cinema" },
+			{ label: "Tech", href: "/categoria/tech" },
+		],
+	},
 ];
 
 const linkBase =
@@ -127,6 +127,12 @@ export default function Header() {
 											: "text-ink-2 hover:text-ink focus-visible:text-ink"
 									}`}
 								>
+									{item.highlight && (
+										<span
+											aria-hidden="true"
+											className="mr-1.5 inline-block size-1.5 rounded-full bg-brand align-middle"
+										/>
+									)}
 									{item.label}
 									<span
 										aria-hidden="true"
@@ -222,13 +228,7 @@ export default function Header() {
 					/>
 				</form>
 
-				<a
-					href="/search"
-					aria-label="Pesquisar"
-					className="ml-auto flex size-11 items-center justify-center border border-rule text-ink-2 transition-colors duration-200 ease-out hover:border-brand hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none lg:hidden"
-				>
-					<RiSearchLine aria-hidden="true" className="size-5" />
-				</a>
+				<SearchOverlay />
 
 				<Dialog.Root open={sheetOpen} onOpenChange={setSheetOpen}>
 					<Dialog.Trigger asChild>
@@ -294,30 +294,17 @@ export default function Header() {
 													: "text-ink hover:text-brand-soft"
 											}`}
 										>
+											{item.highlight && (
+												<span
+													aria-hidden="true"
+													className="mr-2 inline-block size-1.5 rounded-full bg-brand"
+												/>
+											)}
 											{item.label}
 										</a>
 									),
 								)}
 							</nav>
-
-							<div className="flex flex-wrap items-center gap-x-5 border-rule border-t px-4 py-3">
-								{INSTITUTIONAL.map(({ label, href }) => (
-									<a
-										key={href}
-										href={href}
-										className="flex min-h-11 items-center whitespace-nowrap text-[0.75rem] text-ink-2 transition-colors duration-200 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none"
-									>
-										{label}
-									</a>
-								))}
-								<a
-									href="/rss.xml"
-									className="flex min-h-11 items-center gap-1.5 whitespace-nowrap text-[0.75rem] text-ink-2 transition-colors duration-200 ease-out hover:text-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none"
-								>
-									<RiRssFill aria-hidden="true" className="size-3.5" />
-									RSS
-								</a>
-							</div>
 						</Dialog.Content>
 					</Dialog.Portal>
 				</Dialog.Root>

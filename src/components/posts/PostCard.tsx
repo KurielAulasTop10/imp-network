@@ -37,8 +37,11 @@ export default function PostCard({ post, authorData }: PostCardProps) {
 	});
 
 	return (
-		<a href={`/post/${post.uid}`}>
-			<article className="relative rounded-2xl overflow-hidden cursor-pointer transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none hover:scale-105 active:scale-[0.97] bg-surface-2 bg-center bg-no-repeat bg-cover aspect-video shadow-2xl hover:shadow-2xl group">
+		<a
+			href={`/post/${post.uid}`}
+			className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft"
+		>
+			<article className="relative rounded-md overflow-hidden cursor-pointer transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none active:scale-[0.98] bg-surface-2 bg-center bg-no-repeat bg-cover aspect-video group">
 				<div
 					className="absolute inset-0 bg-center bg-cover transition-transform duration-700 group-hover:scale-110"
 					style={{
@@ -56,8 +59,8 @@ export default function PostCard({ post, authorData }: PostCardProps) {
 						/>
 					</div>
 				)}
-				<div className="absolute bottom-0 left-0 right-0 p-4 z-10 transform transition-transform duration-300 group-hover:translate-y-1">
-					<h3 className="text-xl text-white font-bold mb-3 leading-tight group-hover:text-red-400 transition-colors duration-300 line-clamp-2 wrap-anywhere">
+				<div className="absolute bottom-0 left-0 right-0 p-4 z-10 pointer-events-none">
+					<h3 className="text-xl text-ink font-bold mb-3 leading-tight group-hover:text-brand-soft transition-colors duration-300 line-clamp-2 wrap-anywhere">
 						{title}
 					</h3>
 					{(authorName || date) && (
@@ -73,18 +76,17 @@ export default function PostCard({ post, authorData }: PostCardProps) {
 							)}
 							<div className="flex-1 min-w-0">
 								{authorName && (
-									<span className="text-gray-200 text-sm font-medium capitalize block truncate">
+									<span className="text-ink text-sm font-medium capitalize block truncate">
 										{authorName}
 									</span>
 								)}
 								{date && (
-									<p className="text-xs text-gray-300 font-light">{date}</p>
+									<p className="text-xs text-ink-2 font-light">{date}</p>
 								)}
 							</div>
 						</div>
 					)}
 				</div>
-				<div className="absolute inset-0 bg-red-500/0 group-hover:bg-red-500/5 transition-all duration-500" />
 			</article>
 		</a>
 	);

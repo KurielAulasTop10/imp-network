@@ -1,4 +1,5 @@
 ---
+import { filter } from "@prismicio/client";
 import PostPageContent from "@/components/PostPageContent";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { createClient } from "@/prismicio";
@@ -28,9 +29,26 @@ if (!myAuthorData?.uid) {
 	return Astro.redirect("/404");
 }
 
-const [author, ads] = await Promise.all([
+const topicTags = article.tags.filter((t) => t.toLowerCase() !== "grátis");
+const relatedTags = topicTags.length ? topicTags : article.tags;
+
+const [author, ads, related] = await Promise.all([
 	client.getByUID("author", myAuthorData.uid).catch(() => null),
 	client.getAllByType("anuncio").catch(() => []),
+	relatedTags.length
+		? client
+				.getByType("post", {
+					pageSize: 3,
+					filters: [
+						filter.any("document.tags", relatedTags),
+						filter.not("document.id", article.id),
+					],
+					orderings: { field: "my.post.data", direction: "desc" },
+					fetchLinks: ["author.avatar", "author.banner", "author.descricao"],
+				})
+				.then((r) => r.results)
+				.catch(() => [])
+		: Promise.resolve([]),
 ]);
 
 if (!author) {
@@ -92,5 +110,7 @@ const articleJsonLd = {
 		article={article}
 		author={author}
 		adsSorted={adsSorted}
+		related={related}
+		url={articleUrl}
 	/>
 </BaseLayout>
