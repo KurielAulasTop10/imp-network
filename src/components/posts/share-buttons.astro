@@ -1,0 +1,56 @@
+---
+import Icon from "@/components/ui/icon.astro";
+
+interface Props {
+	title: string;
+	url: string;
+}
+
+const { title, url } = Astro.props;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+const links = [
+	{ label: "Compartilhar no WhatsApp", href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`, icon: "WhatsappLine" },
+	{ label: "Compartilhar no X", href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`, icon: "TwitterXLine" },
+	{ label: "Compartilhar no Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`, icon: "FacebookCircleLine" },
+] as const;
+const itemClass =
+	"flex size-11 cursor-pointer items-center justify-center border border-rule text-ink-2 transition-colors duration-200 ease-out hover:border-brand hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none";
+---
+
+<div class="flex flex-wrap items-center justify-center gap-2">
+	<span class="mr-1 text-ink-2 text-sm">Compartilhar</span>
+	{
+		links.map(({ label, href, icon }) => (
+			<a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} class={itemClass}>
+				<Icon name={icon} class="size-5" />
+			</a>
+		))
+	}
+	<button type="button" id="copy-link" data-title={title} data-url={url} aria-label="Copiar link" class={itemClass}>
+		<Icon name="LinksLine" class="size-5 copy-idle" />
+		<Icon name="CheckLine" class="size-5 text-brand-soft copy-done hidden" />
+	</button>
+	<span role="status" id="copy-status" class="sr-only"></span>
+</div>
+
+<script>
+	const button = document.getElementById("copy-link") as HTMLButtonElement | null;
+	const status = document.getElementById("copy-status");
+	button?.addEventListener("click", async () => {
+		const { title = "", url = "" } = button.dataset;
+		if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+			await navigator.share({ title, url }).catch(() => null);
+			return;
+		}
+		await navigator.clipboard.writeText(url).catch(() => null);
+		const toggle = (done: boolean) => {
+			button.querySelector(".copy-idle")?.classList.toggle("hidden", done);
+			button.querySelector(".copy-done")?.classList.toggle("hidden", !done);
+			button.setAttribute("aria-label", done ? "Link copiado" : "Copiar link");
+			if (status) status.textContent = done ? "Link copiado" : "";
+		};
+		toggle(true);
+		setTimeout(() => toggle(false), 2000);
+	});
+</script>

@@ -1,0 +1,32 @@
+---
+interface Props {
+	targetId: string;
+}
+
+const { targetId } = Astro.props;
+---
+
+<div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-60 h-1 bg-transparent">
+	<div id="reading-progress" data-target={targetId} class="h-full origin-left scale-x-0 bg-brand will-change-transform"></div>
+</div>
+
+<script>
+	const bar = document.getElementById("reading-progress");
+	const target = bar && document.getElementById(bar.dataset.target ?? "");
+	if (bar && target) {
+		let frame = 0;
+		const update = () => {
+			frame = 0;
+			const rect = target.getBoundingClientRect();
+			const total = rect.height - window.innerHeight;
+			const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+			bar.style.transform = `scaleX(${progress})`;
+		};
+		const onScroll = () => {
+			if (!frame) frame = requestAnimationFrame(update);
+		};
+		update();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		window.addEventListener("resize", onScroll);
+	}
+</script>

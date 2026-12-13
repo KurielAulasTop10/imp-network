@@ -1,0 +1,91 @@
+---
+---
+
+<dialog id="lightbox" class="m-auto max-h-[90vh] w-full max-w-full border-0 bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm">
+	<button type="button" id="lightbox-close" aria-label="Fechar" class="block h-[calc(100vh-150px)] w-full cursor-zoom-out">
+		<img id="lightbox-img" src="" alt="" class="h-full w-full object-contain" />
+	</button>
+</dialog>
+
+<style is:global>
+	::view-transition-group(lightbox-img) {
+		animation-duration: 320ms;
+		animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	::view-transition-old(lightbox-img),
+	::view-transition-new(lightbox-img) {
+		height: 100%;
+		object-fit: contain;
+		animation: none;
+		mix-blend-mode: normal;
+	}
+	#lightbox[open]::backdrop {
+		animation: lightbox-fade 250ms ease-out;
+	}
+	@keyframes lightbox-fade {
+		from {
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		::view-transition-group(lightbox-img) {
+			animation-duration: 1ms;
+		}
+		#lightbox[open]::backdrop {
+			animation: none;
+		}
+	}
+</style>
+
+<script>
+	const NAME = "lightbox-img";
+	const dialog = document.getElementById("lightbox") as HTMLDialogElement | null;
+	const img = document.getElementById("lightbox-img") as HTMLImageElement | null;
+	const closeButton = document.getElementById("lightbox-close");
+	let origin: HTMLImageElement | null = null;
+
+	const transition = (update: () => void) => {
+		const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		if (reduced || !document.startViewTransition) return update();
+		document.startViewTransition(update);
+	};
+
+	const open = (trigger: HTMLElement) => {
+		if (!dialog || !img) return;
+		origin = trigger.querySelector("img");
+		if (origin) origin.style.viewTransitionName = NAME;
+		transition(() => {
+			img.src = trigger.dataset.lightbox ?? "";
+			img.alt = trigger.dataset.alt ?? "";
+			if (origin) origin.style.viewTransitionName = "";
+			img.style.viewTransitionName = NAME;
+			dialog.showModal();
+		});
+	};
+
+	const close = () => {
+		if (!dialog || !img || !dialog.open) return;
+		transition(() => {
+			img.style.viewTransitionName = "";
+			if (origin) origin.style.viewTransitionName = NAME;
+			dialog.close();
+		});
+		const clear = () => {
+			if (origin) origin.style.viewTransitionName = "";
+		};
+		setTimeout(clear, 400);
+	};
+
+	document.addEventListener("click", (event) => {
+		const trigger = (event.target as Element).closest<HTMLElement>("[data-lightbox]");
+		if (trigger) open(trigger);
+	});
+	closeButton?.addEventListener("click", close);
+	dialog?.addEventListener("click", (event) => {
+		if (event.target === dialog) close();
+	});
+	dialog?.addEventListener("cancel", (event) => {
+		event.preventDefault();
+		close();
+	});
+</script>

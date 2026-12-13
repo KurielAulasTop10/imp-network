@@ -1,0 +1,14 @@
+---
+import { ICON_PATHS, type IconName } from "@/constants/icon-paths";
+
+interface Props {
+	name: IconName;
+	class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class={className}>
+	<path d={ICON_PATHS[name]}></path>
+</svg>

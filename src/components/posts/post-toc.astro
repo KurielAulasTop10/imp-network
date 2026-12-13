@@ -1,0 +1,35 @@
+---
+import Icon from "@/components/ui/icon.astro";
+import type { PostHeading } from "@/utils/extract-headings";
+
+interface Props {
+	headings: PostHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+{
+	headings.length >= 3 && (
+		<nav aria-label="Neste artigo" class="my-6 border border-rule bg-surface-2">
+			<details class="group" open={headings.length <= 6}>
+				<summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 text-ink text-sm font-semibold uppercase tracking-[0.12em] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-soft [&::-webkit-details-marker]:hidden">
+					<Icon name="ListUnordered" class="size-4 text-brand-soft" />
+					Neste artigo
+				</summary>
+				<ol class="m-0 flex list-none flex-col border-rule border-t p-0">
+					{headings.map((h) => (
+						<li class={h.level === 3 ? "pl-4" : undefined}>
+							<a
+								href={`#${h.id}`}
+								class="flex min-h-10 items-center border-transparent border-l-2 px-4 text-ink-2 text-sm transition-colors duration-200 ease-out hover:border-brand hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none"
+							>
+								{h.text}
+							</a>
+						</li>
+					))}
+				</ol>
+			</details>
+		</nav>
+	)
+}

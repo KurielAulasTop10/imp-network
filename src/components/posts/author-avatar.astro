@@ -1,0 +1,28 @@
+---
+import { getInitials } from "@/utils/author-name";
+import { cdn } from "@/utils/cdn";
+
+interface Props {
+	url?: string | null;
+	alt?: string | null;
+	name: string;
+	size: number;
+	class?: string;
+}
+
+const { url, alt, name, size, class: className = "" } = Astro.props;
+const fallbackClass = `flex shrink-0 select-none items-center justify-center rounded-full bg-brand-deep font-bold text-ink uppercase ${className}`;
+---
+
+{
+	url && (
+		<img
+			src={cdn(url, size, size)}
+			alt={alt || ""}
+			class={`shrink-0 rounded-full object-cover ${className}`}
+			loading="lazy"
+			onerror="this.hidden=true;this.nextElementSibling.hidden=false"
+		/>
+	)
+}
+<span role="img" aria-label={name} class={fallbackClass} hidden={Boolean(url)}>{getInitials(name) || "?"}</span>
