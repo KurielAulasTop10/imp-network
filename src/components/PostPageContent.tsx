@@ -181,7 +181,7 @@ export default function PostPageContent({ article, author, adsSorted }: any) {
 							}
 							if (text?.startsWith("!spoiler")) {
 								return (
-									<span className="bg-gray-700 text-gray-700 hover:text-white px-2 py-1 rounded-md transition-all duration-300 cursor-pointer">
+									<span className="bg-gray-700 text-gray-700 hover:text-white px-2 py-1 rounded-md transition-colors duration-150 ease-out motion-reduce:transition-none cursor-pointer">
 										{text.replace("!spoiler ", "")}
 									</span>
 								);
@@ -266,7 +266,7 @@ export default function PostPageContent({ article, author, adsSorted }: any) {
 								}
 								className={
 									isFree
-										? "inline-flex items-center gap-2 bg-red-500 hover:bg-red-400 text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 shadow-lg hover:shadow-xl"
+										? "inline-flex items-center gap-2 bg-red-500 hover:bg-red-400 text-white px-4 py-2 rounded-lg font-medium transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:transition-none shadow-lg"
 										: "text-red-500 hover:text-red-400 font-medium border-b-2 border-red-600 hover:border-red-400 transition-all duration-200"
 								}
 							>

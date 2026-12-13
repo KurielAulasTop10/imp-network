@@ -38,7 +38,7 @@ export default function PostCard({ post, authorData }: PostCardProps) {
 
 	return (
 		<a href={`/post/${post.uid}`}>
-			<article className="relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 transform hover:scale-105 bg-surface-2 bg-center bg-no-repeat bg-cover aspect-video shadow-2xl hover:shadow-2xl group">
+			<article className="relative rounded-2xl overflow-hidden cursor-pointer transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none hover:scale-105 active:scale-[0.97] bg-surface-2 bg-center bg-no-repeat bg-cover aspect-video shadow-2xl hover:shadow-2xl group">
 				<div
 					className="absolute inset-0 bg-center bg-cover transition-transform duration-700 group-hover:scale-110"
 					style={{

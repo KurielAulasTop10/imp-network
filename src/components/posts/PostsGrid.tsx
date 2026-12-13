@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { type CSSProperties, useRef } from "react";
 import { RiArrowLeftSLine, RiArrowRightSLine } from "react-icons/ri";
 import PostCard from "@/components/posts/PostCard";
 import PostsGridSkeleton from "@/components/posts/posts-grid-skeleton";
@@ -80,13 +80,15 @@ export default function PostsGrid({
 			) : posts.length >= 1 ? (
 				<div className="grid w-full grid-cols-1 gap-x-4 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
 					{posts.map(
-						(post) =>
+						(post, index) =>
 							post && (
-								<PostCard
-									post={post}
+								<div
 									key={post.uid}
-									authorData={getAuthorData(post)}
-								/>
+									className="post-enter"
+									style={{ "--i": Math.min(index, 5) } as CSSProperties}
+								>
+									<PostCard post={post} authorData={getAuthorData(post)} />
+								</div>
 							),
 					)}
 				</div>
