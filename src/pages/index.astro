@@ -4,21 +4,17 @@ import HomePageContent from "@/components/HomePageContent";
 import Sidebar from "@/components/Sidebar";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { fetchTodayGames } from "@/lib/igdb";
+import { GRID_SIZE, getPostsWindow } from "@/lib/posts-page";
 import { createClient } from "@/prismicio";
 
 const clientPrismic = createClient();
-const [postsResult, allAuthors] = await Promise.all([
-	clientPrismic.getByType("post", {
-		page: 1,
-		pageSize: 21,
-		orderings: { field: "my.post.data", direction: "desc" },
-		fetchLinks: ["author.avatar", "author.banner", "author.descricao"],
-	}),
+const [postsWindow, allAuthors] = await Promise.all([
+	getPostsWindow(clientPrismic, 1),
 	clientPrismic.getAllByType("author"),
 ]);
 
-const initialPosts = postsResult.results;
-const totalPages = postsResult.total_pages;
+const initialPosts = postsWindow.posts.slice(0, GRID_SIZE + 1);
+const totalPages = postsWindow.totalPages;
 const authorsMap = new Map(allAuthors.map((a) => [a.uid, a]));
 
 const { gamesData, coversData } = await fetchTodayGames();

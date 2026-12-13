@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { RiArrowLeftSLine, RiArrowRightSLine } from "react-icons/ri";
 import PostCard from "@/components/posts/PostCard";
+import PostsGridSkeleton from "@/components/posts/posts-grid-skeleton";
 import type { AuthorDocument, PostDocument } from "@/prismicio-types";
 
 interface PostsGridProps {
@@ -15,7 +16,6 @@ interface PostsGridProps {
 }
 
 const ELLIPSIS = "…";
-const SKELETON_KEYS = Array.from({ length: 21 }, (_, i) => `skeleton-${i}`);
 
 type PagerSlot = { key: string; page: number | null };
 
@@ -76,16 +76,7 @@ export default function PostsGrid({
 	return (
 		<section ref={topRef} className="flex scroll-mt-28 flex-col gap-10">
 			{isLoading ? (
-				<div className="grid w-full grid-cols-1 gap-x-4 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
-					{SKELETON_KEYS.map((key) => (
-						<div
-							key={key}
-							className="aspect-video w-full animate-pulse border border-rule bg-surface-2 motion-reduce:animate-none"
-						>
-							<span className="sr-only">Carregando…</span>
-						</div>
-					))}
-				</div>
+				<PostsGridSkeleton />
 			) : posts.length >= 1 ? (
 				<div className="grid w-full grid-cols-1 gap-x-4 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
 					{posts.map(

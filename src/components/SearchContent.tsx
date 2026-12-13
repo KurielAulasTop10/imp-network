@@ -3,6 +3,7 @@
 import { filter } from "@prismicio/client";
 import { useEffect, useState } from "react";
 import PostsGrid from "@/components/posts/PostsGrid";
+import PostsGridSkeleton from "@/components/posts/posts-grid-skeleton";
 import { createClient } from "@/prismicio";
 import type { AuthorDocument, PostDocument } from "@/prismicio-types";
 
@@ -56,9 +57,9 @@ export default function SearchContent() {
 	const posts = allPosts.slice(start, start + PAGE_SIZE);
 
 	return loading ? (
-		<p className="text-center py-[25vh]">
-			Carregando... Aguarde alguns segundos.
-		</p>
+		<div className="mt-10 px-5">
+			<PostsGridSkeleton />
+		</div>
 	) : (
 		<div className="mt-10 px-5">
 			<PostsGrid

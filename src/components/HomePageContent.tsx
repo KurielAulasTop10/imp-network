@@ -43,7 +43,7 @@ function HomePageContentInner({
 		enabled: currentPage > 1,
 	});
 
-	const posts = currentPage === 1 ? initialPosts : (data?.posts ?? []);
+	const posts = currentPage === 1 ? initialPosts.slice(1) : (data?.posts ?? []);
 	const actualTotalPages = data?.totalPages ?? totalPages;
 
 	return (
