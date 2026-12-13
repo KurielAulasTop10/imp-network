@@ -11,7 +11,8 @@ const PAGE_SIZE = 21;
 
 export default function SearchContent() {
 	const [currentPage, setCurrentPage] = useState<number>(1);
-	const [allPosts, setAllPosts] = useState<PostDocument[]>([]);
+	const [posts, setPosts] = useState<PostDocument[]>([]);
+	const [totalPages, setTotalPages] = useState(1);
 	const [loading, setLoading] = useState(true);
 	const [authorsMap, setAuthorsMap] = useState<Map<string, AuthorDocument>>(
 		new Map(),
@@ -20,20 +21,33 @@ export default function SearchContent() {
 	const searchParams = new URLSearchParams(
 		typeof window !== "undefined" ? window.location.search : "",
 	);
-	const q = searchParams.get("q");
+	const q = searchParams.get("q")?.trim() || null;
 
 	useEffect(() => {
+		if (!q) {
+			setPosts([]);
+			setTotalPages(1);
+			setLoading(false);
+			return;
+		}
+
+		let cancelled = false;
+		setLoading(true);
 		const fetchPosts = async () => {
 			const client = createClient();
 			const [results, authors] = await Promise.all([
-				client.getAllByType("post", {
+				client.getByType("post", {
+					page: currentPage,
+					pageSize: PAGE_SIZE,
 					orderings: { field: "my.post.data", direction: "desc" },
-					filters: [filter.fulltext("my.post.titulo", q ?? "")],
+					filters: [filter.fulltext("my.post.titulo", q)],
 					fetchLinks: ["author.avatar", "author.banner", "author.descricao"],
 				}),
 				client.getAllByType("author"),
 			]);
-			setAllPosts(results as PostDocument[]);
+			if (cancelled) return;
+			setPosts(results.results as PostDocument[]);
+			setTotalPages(Math.max(1, results.total_pages));
 			setAuthorsMap(
 				new Map(
 					authors
@@ -44,23 +58,33 @@ export default function SearchContent() {
 			setLoading(false);
 		};
 
-		if (q) {
-			fetchPosts();
-		} else {
-			setAllPosts([]);
+		fetchPosts().catch(() => {
+			if (cancelled) return;
+			setPosts([]);
 			setLoading(false);
-		}
-	}, [q]);
+		});
+		return () => {
+			cancelled = true;
+		};
+	}, [q, currentPage]);
 
-	const totalPages = Math.max(1, Math.ceil(allPosts.length / PAGE_SIZE));
-	const start = (currentPage - 1) * PAGE_SIZE;
-	const posts = allPosts.slice(start, start + PAGE_SIZE);
+	if (loading) {
+		return (
+			<div className="mt-10 px-5">
+				<PostsGridSkeleton />
+			</div>
+		);
+	}
 
-	return loading ? (
-		<div className="mt-10 px-5">
-			<PostsGridSkeleton />
-		</div>
-	) : (
+	if (!q) {
+		return (
+			<p className="mt-10 px-5 py-16 text-center text-ink-2">
+				Digite um termo na busca para encontrar matérias.
+			</p>
+		);
+	}
+
+	return (
 		<div className="mt-10 px-5">
 			<PostsGrid
 				posts={posts}

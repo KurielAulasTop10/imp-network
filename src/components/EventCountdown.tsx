@@ -35,7 +35,13 @@ export default function EventCountdown() {
 		if (timezone.includes("Europe/Lisbon") || timezone.includes("London"))
 			return "Portugal Continental";
 		if (timezone.includes("America/Sao_Paulo")) return "Brasília";
-		return timezone.split("/")[1]?.replace(/_/g, " ") || timezone;
+		const zoneName = new Intl.DateTimeFormat("pt-PT", {
+			timeZone: timezone,
+			timeZoneName: "long",
+		})
+			.formatToParts(new Date("2026-06-05T22:00:00+01:00"))
+			.find((part) => part.type === "timeZoneName")?.value;
+		return zoneName || timezone.split("/")[1]?.replace(/_/g, " ") || timezone;
 	};
 
 	return (

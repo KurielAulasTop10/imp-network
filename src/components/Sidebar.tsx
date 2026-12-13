@@ -63,10 +63,10 @@ export default function Sidebar({ gamesData, coversData }: SidebarProps) {
 											352,
 										)}
 										alt={game.name as string}
-										className="block h-auto w-full"
+										className="block aspect-[3/4] w-full object-cover"
 										loading="lazy"
 									/>
-									<span className="absolute inset-x-0 bottom-0 bg-scrim p-1.5 text-center text-[0.65rem] text-ink leading-tight opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
+									<span className="absolute inset-x-0 bottom-0 bg-scrim p-1.5 text-center text-[0.65rem] text-ink leading-tight opacity-0 transition-opacity duration-200 ease-out pointer-coarse:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
 										{game.name}
 									</span>
 								</a>

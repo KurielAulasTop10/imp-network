@@ -56,7 +56,7 @@ export default function PostsGrid({
 	const getAuthorData = (post: PostDocument): AuthorDocument | null => {
 		const linked = post.data.author as unknown as AuthorDocument | null;
 		if (!linked?.uid) return null;
-		return authorsMap.get(linked.uid) ?? linked;
+		return authorsMap.get(linked.uid) ?? (linked.data ? linked : null);
 	};
 
 	const clampedTotal = totalPages === 0 ? 1 : totalPages;
