@@ -4,14 +4,12 @@ import {
 	RiAiGenerate2,
 	RiAlertLine,
 	RiDoubleQuotesR,
-	RiEmotionHappyFill,
-	RiEmotionNormalFill,
-	RiEmotionUnhappyFill,
 	RiExternalLinkLine,
 } from "react-icons/ri";
 import CategoryList from "@/components/CategoryList";
 import Ad from "@/components/posts/Ad";
 import AuthorBox from "@/components/posts/AuthorBox";
+import RatingSeal from "@/components/posts/rating-seal";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { cdn } from "@/utils/cdn";
@@ -385,15 +383,10 @@ export default function PostPageContent({ article, author, adsSorted }: any) {
 								</div>
 								{rating && RATING_ICONS[rating] && (
 									<div className="flex items-center justify-center p-4">
-										{rating === "Feliz" && (
-											<RiEmotionHappyFill className="w-20 h-20 text-green-500 drop-shadow-lg" />
-										)}
-										{rating === "Mediano" && (
-											<RiEmotionNormalFill className="w-20 h-20 text-yellow-500 drop-shadow-lg" />
-										)}
-										{rating === "Desiludido" && (
-											<RiEmotionUnhappyFill className="w-20 h-20 text-red-500 drop-shadow-lg" />
-										)}
+										<RatingSeal
+											rating={rating as "Feliz" | "Mediano" | "Desiludido"}
+											className="w-28 h-28 drop-shadow-[0_6px_10px_rgba(0,0,0,0.6)] -rotate-6"
+										/>
 									</div>
 								)}
 							</div>
