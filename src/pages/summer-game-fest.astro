@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { cdn } from "@/utils/cdn";
-import EventCountdown from "@/components/EventCountdown";
+import EventCountdown from "@/components/EventCountdown.astro";
 import EventCalendar from "@/components/ui/event-calendar";
 ---
 
@@ -25,7 +25,7 @@ import EventCalendar from "@/components/ui/event-calendar";
             </div>
 
             <div class="flex flex-col items-center gap-12 mb-20 text-center">
-                    <EventCountdown client:load />
+                    <EventCountdown />
                     <p class="text-xl text-gray-400 max-w-3xl">Não perca o maior evento da indústria de games com anúncios exclusivos e totalmente novos.</p>
                 <div class="relative w-full max-w-4xl group">
                     <iframe src="https://www.youtube.com/embed/5KII7ydq2No" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" class="w-full aspect-video rounded-3xl shadow-2xl transform group-hover:scale-[1.02] transition-transform duration-500" allowfullscreen loading="lazy"></iframe>

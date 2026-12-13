@@ -1,0 +1,93 @@
+---
+import { cdn } from "@/utils/cdn";
+
+interface Props {
+	gamesData?: { data: { id: number; url?: string; name?: string }[] };
+	coversData?: { id?: number; url?: string }[];
+}
+
+const COVER_COLUMNS: Record<number, string> = {
+	1: "grid-cols-1",
+	2: "grid-cols-2",
+};
+const DISCORD = "https://discord.gg/for-you-856873114926972929";
+
+const { gamesData, coversData } = Astro.props;
+const games = gamesData?.data || [];
+const covers = coversData || [];
+const releases = games
+	.map((game, index) => ({ game, cover: covers[index] }))
+	.filter(({ game, cover }) => Boolean(game.url) && Boolean(cover?.id));
+---
+
+<aside class="flex w-full flex-col gap-8 xl:sticky xl:top-28">
+	{
+		releases.length > 0 && (
+			<section class="w-full">
+				<div class="mb-3 flex items-baseline justify-between gap-3 border-rule border-b pb-2">
+					<h2 class="uppercase tracking-[0.14em] text-[0.7rem] text-brand-soft">Lançamentos de hoje</h2>
+				</div>
+				<ul class={`grid gap-2 ${COVER_COLUMNS[releases.length] ?? "grid-cols-3"}`}>
+					{releases.map(({ game, cover }) => (
+						<li>
+							<a
+								target="_blank"
+								href={game.url}
+								rel="noopener noreferrer"
+								class="group relative block overflow-hidden border border-rule focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft"
+							>
+								<img
+									src={cdn(`https:${cover?.url?.replace("t_thumb", "t_cover_big")}`, 264, 352)}
+									alt={game.name}
+									class="block aspect-[3/4] w-full object-cover"
+									loading="lazy"
+								/>
+								<span class="absolute inset-x-0 bottom-0 bg-scrim p-1.5 text-center text-[0.65rem] text-ink leading-tight opacity-0 transition-opacity duration-200 ease-out pointer-coarse:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
+									{game.name}
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+
+	<section class="w-full">
+		<div class="mb-3 flex items-baseline justify-between gap-3 border-rule border-b pb-2">
+			<h2 class="uppercase tracking-[0.14em] text-[0.7rem] text-brand-soft">Comunidade</h2>
+			<a
+				href={DISCORD}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="flex items-center gap-1 whitespace-nowrap text-[0.7rem] text-ink-2 transition-colors duration-200 ease-out hover:text-ink focus-visible:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none"
+			>
+				Entrar
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="size-3.5">
+					<path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
+				</svg>
+			</a>
+		</div>
+		<a
+			href={DISCORD}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="block border border-rule transition-colors duration-200 ease-out hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none"
+		>
+			<img
+				alt="Servidor de Discord da Império Network"
+				src="https://discordapp.com/api/guilds/856873114926972929/embed.png?style=banner2&cachebypass=1608373082.412"
+				class="block w-full"
+				loading="lazy"
+			/>
+		</a>
+	</section>
+
+	<ins
+		class="adsbygoogle"
+		style="display:block"
+		data-ad-client="ca-pub-7472145759524820"
+		data-ad-slot="8702838637"
+		data-ad-format="in-article"
+	></ins>
+</aside>

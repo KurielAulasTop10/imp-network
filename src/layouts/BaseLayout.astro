@@ -1,7 +1,7 @@
 ---
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header";
-import ScrollUpButton from "@/components/ScrollUpButton";
+import ScrollUpButton from "@/components/ScrollUpButton.astro";
 import TanStackProvider from "@/components/TanStackProvider";
 import "@/styles/globals.css";
 
@@ -119,7 +119,7 @@ const jsonLdBlocks = jsonLd ? [...baseJsonLd, ...(Array.isArray(jsonLd) ? jsonLd
 			></ins>
 		</div>
 		<div class="fixed bottom-12 right-10">
-			<ScrollUpButton client:idle />
+			<ScrollUpButton />
 		</div>
 		<Footer />
 	</body>

@@ -1,7 +1,7 @@
 ---
 import { differenceInDays } from "date-fns";
 import HomePageContent from "@/components/HomePageContent";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/Sidebar.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { fetchTodayGames } from "@/lib/igdb";
 import { GRID_SIZE, getPostsWindow } from "@/lib/posts-page";
@@ -61,6 +61,6 @@ const showSgfBanner = daysUntilSgf >= 0 && daysUntilSgf <= 30;
 			}
 			<HomePageContent client:idle initialPosts={initialPosts} totalPages={totalPages} authorsMap={authorsMap} />
 		</div>
-		<Sidebar client:idle gamesData={serializedGamesData} coversData={serializedCoversData} />
+		<Sidebar gamesData={serializedGamesData} coversData={serializedCoversData} />
 	</div>
 </BaseLayout>

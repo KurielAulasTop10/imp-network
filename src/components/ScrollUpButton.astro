@@ -1,0 +1,55 @@
+---
+---
+
+<button
+	type="button"
+	id="scroll-up"
+	tabindex="-1"
+	aria-hidden="true"
+	aria-label="Voltar ao topo"
+	class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-red-500 text-2xl text-white transition-[opacity,transform,visibility] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:translate-y-0 md:bottom-20 md:right-20 md:text-3xl pointer-events-none invisible translate-y-2 opacity-0 data-[show=true]:pointer-events-auto data-[show=true]:visible data-[show=true]:translate-y-0 data-[show=true]:opacity-70 [@media(hover:hover)]:hover:scale-110 [@media(hover:hover)]:hover:opacity-100"
+>
+	<svg aria-hidden="true" viewBox="0 0 512 512" fill="currentColor" class="size-[1em]">
+		<path d="M412.6 227.1L278.6 89c-5.8-6-13.7-9-22.4-9h-.4c-8.7 0-16.6 3-22.4 9l-134 138.1c-12.5 12-12.5 31.3 0 43.2 12.5 11.9 32.7 11.9 45.2 0l79.4-83v214c0 16.9 14.3 30.6 32 30.6 18 0 32-13.7 32-30.6v-214l79.4 83c12.5 11.9 32.7 11.9 45.2 0s12.5-31.2 0-43.2z" />
+	</svg>
+</button>
+
+<script>
+	const THROTTLE = 100;
+	const DURATION = 1500;
+	const THRESHOLD = 800;
+
+	const button = document.getElementById("scroll-up") as HTMLButtonElement | null;
+	if (button) {
+		let throttleId: ReturnType<typeof setTimeout> | null = null;
+		let hideId: ReturnType<typeof setTimeout> | null = null;
+
+		const setShow = (show: boolean) => {
+			button.dataset.show = String(show);
+			button.tabIndex = show ? 0 : -1;
+			button.setAttribute("aria-hidden", String(!show));
+		};
+		const scheduleHide = () => {
+			if (hideId) clearTimeout(hideId);
+			hideId = setTimeout(() => setShow(false), DURATION);
+		};
+
+		document.addEventListener("scroll", () => {
+			if (throttleId) return;
+			throttleId = setTimeout(() => {
+				throttleId = null;
+				const top = document.documentElement.scrollTop || document.body.scrollTop;
+				if (top > THRESHOLD) {
+					setShow(true);
+					scheduleHide();
+				} else setShow(false);
+			}, THROTTLE);
+		});
+		button.addEventListener("mousedown", () => window.scroll({ top: 0, behavior: "smooth" }));
+		button.addEventListener("click", (e) => {
+			if (e.detail === 0) window.scroll({ top: 0, behavior: "smooth" });
+		});
+		button.addEventListener("mouseover", () => hideId && clearTimeout(hideId));
+		button.addEventListener("mouseleave", scheduleHide);
+	}
+</script>

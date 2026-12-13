@@ -1,0 +1,35 @@
+---
+---
+
+<h2
+	id="event-countdown"
+	class="text-4xl lg:text-5xl font-black mb-4 bg-linear-to-r from-white to-gray-300 bg-clip-text text-transparent"
+>
+	Prepare-se para 5 de Junho ás <br /> 22h (Portugal Continental) / 18h (Brasília)
+</h2>
+
+<script>
+	const el = document.getElementById("event-countdown");
+	if (el) {
+		const eventDate = new Date("2026-06-05T22:00:00+01:00");
+		const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+		const localTime = new Intl.DateTimeFormat("pt-PT", {
+			day: "numeric",
+			month: "long",
+			hour: "2-digit",
+			minute: "2-digit",
+			timeZone: timezone,
+		}).format(eventDate);
+
+		const getLabel = () => {
+			if (timezone.includes("Europe/Lisbon") || timezone.includes("London")) return "Portugal Continental";
+			if (timezone.includes("America/Sao_Paulo")) return "Brasília";
+			const zoneName = new Intl.DateTimeFormat("pt-PT", { timeZone: timezone, timeZoneName: "long" })
+				.formatToParts(eventDate)
+				.find((part) => part.type === "timeZoneName")?.value;
+			return zoneName || timezone.split("/")[1]?.replace(/_/g, " ") || timezone;
+		};
+
+		el.textContent = `Prepare-se para ${localTime} (${getLabel()})`;
+	}
+</script>
