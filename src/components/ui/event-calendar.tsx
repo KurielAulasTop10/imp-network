@@ -13,7 +13,7 @@ import {
 import { ptBR } from "date-fns/locale";
 import { AnimatePresence, motion } from "framer-motion";
 import React from "react";
-import { cn } from "src/lib/utils";
+import { cn } from "@/lib/utils";
 
 interface Subscription {
 	id: string;

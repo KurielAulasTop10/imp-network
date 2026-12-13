@@ -1,6 +1,10 @@
 "use client";
 
-import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import {
+	QueryClient,
+	QueryClientProvider,
+	useQuery,
+} from "@tanstack/react-query";
 import { useState } from "react";
 import NewsCarousel from "@/components/NewsCarousel";
 import PostsGrid from "@/components/posts/PostsGrid";

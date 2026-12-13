@@ -13,7 +13,10 @@ interface GameData {
 
 const MAX_RETRIES = 3;
 
-async function fetchWithRetry<T>(fn: () => Promise<T>, attempt = 0): Promise<T> {
+async function fetchWithRetry<T>(
+	fn: () => Promise<T>,
+	attempt = 0,
+): Promise<T> {
 	try {
 		return await fn();
 	} catch (error: any) {
@@ -58,7 +61,9 @@ export async function fetchTodayGames(): Promise<{
 				.execute(),
 		)) as unknown as GameData;
 
-		const gameIds = gamesData.data.map((game) => game.id).filter(Boolean) as number[];
+		const gameIds = gamesData.data
+			.map((game) => game.id)
+			.filter(Boolean) as number[];
 
 		if (gameIds.length === 0) {
 			return { gamesData, coversData: [] };
@@ -75,9 +80,7 @@ export async function fetchTodayGames(): Promise<{
 				.execute(),
 		)) as unknown as { data: { game?: number; url?: string }[] };
 
-		const coversMap = new Map(
-			coversResponse.data.map((c) => [c.game, c]),
-		);
+		const coversMap = new Map(coversResponse.data.map((c) => [c.game, c]));
 		const coversData: { id?: number; url?: string }[] = gameIds
 			.map((id) => {
 				const c = coversMap.get(id);

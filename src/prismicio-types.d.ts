@@ -334,6 +334,7 @@ declare module "@prismicio/client" {
 
 	namespace Content {
 		export type {
+			AllDocumentTypes,
 			AnuncioDocument,
 			AnuncioDocumentData,
 			AuthorDocument,
@@ -341,7 +342,6 @@ declare module "@prismicio/client" {
 			PostDocument,
 			PostDocumentData,
 			PostDocumentDataReviewItem,
-			AllDocumentTypes,
 		};
 	}
 }

@@ -5,7 +5,12 @@ import { OpenAI } from "openai";
 import type { ChatCompletion } from "openai/resources";
 
 export const POST: APIRoute = async ({ request }) => {
-	const { title, article, slug, SEOOnly } = await request.json();
+	const { title, article, slug, SEOOnly } = (await request.json()) as {
+		title?: string;
+		article?: string;
+		slug?: string;
+		SEOOnly?: boolean;
+	};
 
 	if (!title) {
 		return new Response(JSON.stringify({ message: "title is required" }), {
@@ -50,7 +55,7 @@ export const POST: APIRoute = async ({ request }) => {
 					content:
 						"You are a concise news summarizer. Your task is to extract the key information from the provided news article and present it as a bulleted list (in HTML). Don't use the code block or ```html please. Focus on the most important facts, events, and conclusions. Do not include any introductory or concluding remarks, just the bullet points. Write only in Portuguese.",
 				},
-				{ role: "user", content: article },
+				{ role: "user", content: article ?? "" },
 			],
 		});
 	}
