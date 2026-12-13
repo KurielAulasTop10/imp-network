@@ -2,6 +2,7 @@
 import { differenceInDays } from "date-fns";
 import HomePageContent from "@/components/HomePageContent";
 import Sidebar from "@/components/Sidebar.astro";
+import Snow from "@/components/Snow.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { fetchTodayGames } from "@/lib/igdb";
 import { GRID_SIZE, getPostsWindow } from "@/lib/posts-page";
@@ -32,6 +33,7 @@ const showSgfBanner = daysUntilSgf >= 0 && daysUntilSgf <= 30;
 ---
 
 <BaseLayout title="Império Network">
+	<Snow />
 	<h1 class="sr-only">Império Network — notícias de games, animes, cinema e tecnologia</h1>
 	<div class="grid grid-cols-1 lg:grid-cols-5 w-full items-start mt-5 md:mt-10 px-2 md:px-5 gap-10">
 		<div class="w-full lg:col-span-4">
