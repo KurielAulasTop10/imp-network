@@ -41,7 +41,7 @@ function pageList(current: number, total: number): PagerSlot[] {
 }
 
 const stepButton =
-	"flex h-11 cursor-pointer items-center gap-1 whitespace-nowrap border border-rule px-3 font-semibold text-[0.72rem] text-ink-2 uppercase tracking-[0.12em] transition-colors duration-200 ease-out hover:border-brand hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none";
+	"flex h-11 cursor-pointer items-center gap-1 whitespace-nowrap border border-rule px-3 font-semibold text-[0.8125rem] text-ink-2 transition-colors duration-200 ease-out hover:border-brand hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none";
 
 export default function PostsGrid({
 	posts,

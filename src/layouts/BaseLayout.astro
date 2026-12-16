@@ -78,7 +78,7 @@ const jsonLdBlocks = jsonLd ? [...baseJsonLd, ...(Array.isArray(jsonLd) ? jsonLd
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={isCustomImage ? image : "/logo.png"} />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600&display=swap"
 			rel="stylesheet"
 		/>
 		<title>{pageTitle}</title>
@@ -94,7 +94,7 @@ const jsonLdBlocks = jsonLd ? [...baseJsonLd, ...(Array.isArray(jsonLd) ? jsonLd
 			))
 		}
 	</head>
-	<body class="bg-gray-950 text-primary relative mx-auto flex w-full flex-col" style="font-family: 'Rubik', sans-serif">
+	<body class="bg-surface text-ink relative mx-auto flex w-full flex-col" style="font-family: 'Rubik', sans-serif">
 		<Header client:idle />
 		<div class="mx-auto mt-2 w-fit">
 			<ins class="adsbygoogle"

@@ -55,7 +55,7 @@
 }
 
 @utility bg-primary {
-	@apply bg-[#151516];
+	@apply bg-surface-2;
 }
 @utility bg-secondary {
 	@apply bg-custom-gray-light;
@@ -68,7 +68,7 @@
 	html {
 		color-scheme: dark;
 		scroll-behavior: smooth;
-		background: #030712;
+		background: var(--color-surface);
 	}
 	*::-webkit-scrollbar {
 		height: 7px;
@@ -76,23 +76,23 @@
 	}
 	*::-webkit-scrollbar-track {
 		border-radius: 20px;
-		background-color: #151516;
+		background-color: var(--color-surface-2);
 	}
 	*::-webkit-scrollbar-track:hover {
-		background-color: #151516;
+		background-color: var(--color-surface-2);
 	}
 	*::-webkit-scrollbar-track:active {
-		background-color: #151516;
+		background-color: var(--color-surface-2);
 	}
 	*::-webkit-scrollbar-thumb {
 		border-radius: 20px;
-		background-color: #d95659;
+		background-color: var(--color-brand);
 	}
 	*::-webkit-scrollbar-thumb:hover {
-		background-color: #f87171;
+		background-color: var(--color-brand-soft);
 	}
 	*::-webkit-scrollbar-thumb:active {
-		background-color: #f87171;
+		background-color: var(--color-brand-soft);
 	}
 	a,
 	div,
@@ -220,15 +220,6 @@ audio::-webkit-media-controls-volume-slider {
 	--sidebar-accent-foreground: oklch(0.205 0 0);
 	--sidebar-border: oklch(0.922 0 0);
 	--sidebar-ring: oklch(0.708 0 0);
-}
-
-@layer base {
-	* {
-		@apply border-border outline-ring/50;
-	}
-	body {
-		@apply bg-background text-foreground;
-	}
 }
 
 .dark {

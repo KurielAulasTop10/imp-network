@@ -24,7 +24,7 @@ export default function NewsCarousel({ posts }: NewsCarouselProps) {
 			<div className="absolute inset-0 bg-linear-to-t from-surface/95 via-surface/40 to-transparent" />
 			<div className="relative z-10 flex h-full flex-col justify-end p-6 md:p-12">
 				<div className="max-w-4xl space-y-4">
-					<span className="inline-block bg-brand-deep px-3 py-1 font-semibold text-ink text-xs uppercase tracking-[0.14em]">
+					<span className="inline-block bg-brand-deep px-3 py-1 font-semibold text-ink text-xs">
 						Destaque
 					</span>
 					<h2 className="wrap-anywhere line-clamp-3 font-bold text-3xl text-ink leading-tight transition-colors duration-300 group-hover:text-brand-soft md:text-5xl lg:text-6xl motion-reduce:transition-none">

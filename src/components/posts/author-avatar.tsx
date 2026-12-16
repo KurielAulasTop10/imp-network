@@ -24,7 +24,7 @@ export default function AuthorAvatar({
 			<span
 				role="img"
 				aria-label={name}
-				className={`flex shrink-0 select-none items-center justify-center rounded-full bg-brand-deep font-bold text-ink uppercase ${className}`}
+				className={`flex shrink-0 select-none items-center justify-center rounded-full bg-brand-deep font-bold text-ink `}
 			>
 				{getInitials(name) || "?"}
 			</span>

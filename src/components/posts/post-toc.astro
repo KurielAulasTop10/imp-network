@@ -13,7 +13,7 @@ const { headings } = Astro.props;
 	headings.length >= 3 && (
 		<nav aria-label="Neste artigo" class="my-6 border border-rule bg-surface-2">
 			<details class="group" open={headings.length <= 6}>
-				<summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 text-ink text-sm font-semibold uppercase tracking-[0.12em] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-soft [&::-webkit-details-marker]:hidden">
+				<summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 text-ink text-sm font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-soft [&::-webkit-details-marker]:hidden">
 					<Icon name="ListUnordered" class="size-4 text-brand-soft" />
 					Neste artigo
 				</summary>

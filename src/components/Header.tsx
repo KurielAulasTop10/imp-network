@@ -44,7 +44,7 @@ const SECTIONS: NavItem[] = [
 ];
 
 const linkBase =
-	"whitespace-nowrap uppercase tracking-[0.12em] text-[0.72rem] font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-soft";
+	"whitespace-nowrap text-[0.8125rem] font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-soft";
 
 export default function Header() {
 	const [scrolled, setScrolled] = useState(false);
@@ -249,7 +249,7 @@ export default function Header() {
 							<div className="flex items-center justify-between border-rule border-b px-4 py-3">
 								<Dialog.Title
 									id={sheetTitleId}
-									className="uppercase tracking-[0.14em] text-[0.72rem] text-ink-2"
+									className="text-[0.8125rem] text-ink-2"
 								>
 									Seções
 								</Dialog.Title>
@@ -271,7 +271,7 @@ export default function Header() {
 								{SECTIONS.map((item) =>
 									item.children ? (
 										<div key={item.label} className="mb-5">
-											<p className="mb-1 border-rule border-b pb-1 uppercase tracking-[0.14em] text-[0.7rem] text-brand-soft">
+											<p className="mb-1 border-rule border-b pb-1 text-[0.8125rem] text-ink-2">
 												{item.label}
 											</p>
 											{item.children.map((child) => (
@@ -288,7 +288,7 @@ export default function Header() {
 										<a
 											key={item.label}
 											href={item.href}
-											className={`flex min-h-11 items-center whitespace-nowrap border-rule border-b uppercase tracking-[0.12em] text-[0.78rem] transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none ${
+											className={`flex min-h-11 items-center whitespace-nowrap border-rule border-b text-[0.8125rem] transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none ${
 												isActive(item.href)
 													? "text-brand-soft"
 													: "text-ink hover:text-brand-soft"

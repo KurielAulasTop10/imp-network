@@ -25,7 +25,7 @@ const releases = games
 		releases.length > 0 && (
 			<section class="w-full">
 				<div class="mb-3 flex items-baseline justify-between gap-3 border-rule border-b pb-2">
-					<h2 class="uppercase tracking-[0.14em] text-[0.7rem] text-brand-soft">Lançamentos de hoje</h2>
+					<h2 class="text-[0.8125rem] text-ink-2">Lançamentos de hoje</h2>
 				</div>
 				<ul class={`grid gap-2 ${COVER_COLUMNS[releases.length] ?? "grid-cols-3"}`}>
 					{releases.map(({ game, cover }) => (
@@ -55,7 +55,7 @@ const releases = games
 
 	<section class="w-full">
 		<div class="mb-3 flex items-baseline justify-between gap-3 border-rule border-b pb-2">
-			<h2 class="uppercase tracking-[0.14em] text-[0.7rem] text-brand-soft">Comunidade</h2>
+			<h2 class="text-[0.8125rem] text-ink-2">Comunidade</h2>
 			<a
 				href={DISCORD}
 				target="_blank"
