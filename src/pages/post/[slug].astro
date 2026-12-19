@@ -145,11 +145,11 @@ const articleJsonLd = {
 
 <BaseLayout title={article.data.titulo} description={article?.data?.seo_description} image={article.data.cover.url} jsonLd={articleJsonLd}>
 	<ReadingProgress targetId="post-article" />
-	<article id="post-article" class="flex flex-col w-full max-w-full md:w-[75vw] mx-auto my-8 px-4 lg:px-0">
+	<article id="post-article" class="flex flex-col w-full max-w-4xl mx-auto my-8 px-4 lg:px-0">
 		<div class="flex flex-col items-center gap-6 mb-8">
 			<CategoryList categories={article.tags} />
-			<h1 class="text-3xl lg:text-5xl font-bold text-center leading-tight text-ink wrap-anywhere max-w-full">{title}</h1>
-			<div class="flex flex-wrap items-center justify-center gap-3 text-sm text-ink-2">
+			<h1 class="text-3xl lg:text-5xl font-bold text-center leading-tight text-balance text-ink wrap-anywhere max-w-full">{title}</h1>
+			<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-ink-2">
 				{
 					publishedAt && (
 						<time id="post-date" datetime={`${article.data.data}`} class="flex items-center gap-1">
@@ -157,23 +157,22 @@ const articleJsonLd = {
 						</time>
 					)
 				}
-				{publishedAt && readingTime > 0 && <div class="w-1 h-1 bg-rule rounded-full" />}
-				{readingTime > 0 && <span>{readingTime} min de leitura</span>}
+								{readingTime > 0 && <span>{readingTime} min de leitura</span>}
 			</div>
-			<div class="relative w-full aspect-video rounded-md overflow-hidden">
+			<div class="clip-bevel relative w-full aspect-video overflow-hidden bg-surface-2 [--bevel:24px]">
 				<img src={cdn(article.data.cover?.url, 1920, 0)} alt={article.data.cover?.alt || ""} class="object-cover w-full h-full" fetchpriority="high" />
 			</div>
 			<ShareButtons title={title} url={articleUrl} />
 		</div>
 
-		<div class="prose prose-lg max-w-none prose-headings:font-bold prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-h4:text-xl prose-p:leading-relaxed wrap-anywhere prose-a:text-brand-soft hover:prose-a:text-ink prose-a:no-underline prose-blockquote:border-l-4 prose-blockquote:border-brand prose-blockquote:pl-4 prose-blockquote:italic prose-ul:list-disc prose-ol:list-decimal prose-img:rounded-md prose-video:rounded-md prose-invert">
+		<div class="prose prose-lg max-w-none prose-headings:font-bold prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-h4:text-xl prose-p:leading-relaxed wrap-anywhere prose-a:text-brand-soft hover:prose-a:text-ink prose-a:no-underline prose-blockquote:border-l-4 prose-blockquote:border-brand prose-blockquote:pl-4 prose-blockquote:italic prose-ul:list-disc prose-ol:list-decimal prose-h2:border-l-4 prose-h2:border-brand prose-h2:pl-4 prose-invert">
 			{!!article.data.resume?.length && <AiSummary field={article.data.resume} />}
 			<PostToc headings={headings} />
 			<Fragment set:html={bodyHtml} />
 
 			{
 				isFree && article.data.titulo?.includes("Epic Games") && (
-					<div class="bg-surface-2 border border-rule rounded-md p-8 my-8">
+					<div class="bg-surface-2 border border-rule border-t-2 border-t-brand p-8 my-8">
 						<h2 class="text-3xl font-bold text-center mb-6 text-ink">Perguntas Frequentes</h2>
 						<div class="space-y-6">
 							<div>
@@ -207,7 +206,7 @@ const articleJsonLd = {
 
 			{
 				review?.steam_page?.url && (
-					<div class="my-8 rounded-md overflow-hidden">
+					<div class="my-8 overflow-hidden">
 						<iframe src={review.steam_page.url as string} title="Steam page" height="190" class="w-full aspect-video"></iframe>
 					</div>
 				)

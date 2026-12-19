@@ -1,25 +1,11 @@
 import AuthorAvatar from "@/components/posts/author-avatar";
+import PostTag from "@/components/posts/post-tag";
 import type { AuthorDocument, PostDocument } from "@/prismicio-types";
 import { getAuthorName } from "@/utils/author-name";
 import { cdn } from "@/utils/cdn";
 import { formatPostDate } from "@/utils/format-date";
-import { getPostTitle, isFreePost } from "@/utils/post-meta";
-
-const frees: Record<string, string> = {
-	"Epic Games": "https://i.ibb.co/Sfz3dsz/JsAPPOC.png",
-	Steam: "https://i.ibb.co/jwYJRbs/oEhWYim.png",
-	GOG: "https://i.ibb.co/t2NxFCz/u8RRwED.png",
-	Ubisoft: "https://i.ibb.co/FLkM0Qc5/image.png",
-	"Microsoft Store": "https://i.ibb.co/r6jqsyg/JfegpEx.png",
-	Xbox: "https://i.ibb.co/nq3GNMrK/20228.png",
-	"PlayStation Store": "https://i.ibb.co/PC0tdw4/qMaP7m0.png",
-};
-
-function getFreeSource(title: string): string | null {
-	return (
-		Object.keys(frees).find((platform) => title.includes(platform)) ?? null
-	);
-}
+import { getFreeSource } from "@/utils/free-source";
+import { getPostTitle } from "@/utils/post-meta";
 
 interface PostCardProps {
 	post: PostDocument;
@@ -28,8 +14,9 @@ interface PostCardProps {
 
 export default function PostCard({ post, authorData }: PostCardProps) {
 	const title = getPostTitle(post.data.titulo);
-	const freeSource = isFreePost(post.tags) ? getFreeSource(title) : null;
+	const freeSource = getFreeSource(title, post.tags);
 	const authorName = getAuthorName(authorData?.uid);
+	const tag = post.tags[0];
 	const date = formatPostDate(post.data.data, {
 		day: "2-digit",
 		month: "short",
@@ -39,54 +26,48 @@ export default function PostCard({ post, authorData }: PostCardProps) {
 	return (
 		<a
 			href={`/post/${post.uid}`}
-			className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft"
+			className="group block h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-soft"
 		>
-			<article className="relative rounded-md overflow-hidden cursor-pointer transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none active:scale-[0.98] bg-surface-2 bg-center bg-no-repeat bg-cover aspect-video group">
-				<div
-					className="absolute inset-0 bg-center bg-cover transition-transform duration-700 group-hover:scale-110"
-					style={{
-						backgroundImage: `url(${cdn(post.data.cover?.url, 640, 360)})`,
-					}}
-				/>
-				<div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/40 to-transparent" />
-				{freeSource && (
-					<div className="absolute top-3 left-3 z-10">
+			<article className="flex h-full flex-col gap-3">
+				<div className="clip-bevel relative aspect-video overflow-hidden bg-surface-2">
+					<img
+						src={cdn(post.data.cover?.url, 640, 360)}
+						alt=""
+						loading="lazy"
+						className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+					/>
+					{tag && <PostTag tag={tag} className="absolute top-3 left-0" />}
+					{freeSource && (
 						<img
-							src={cdn(frees[freeSource], 0, 0)}
-							alt={freeSource}
-							className="h-12"
+							src={cdn(freeSource.logo, 0, 0)}
+							alt={freeSource.name}
+							className="absolute right-3 bottom-3 h-10"
 							loading="lazy"
 						/>
-					</div>
-				)}
-				<div className="absolute bottom-0 left-0 right-0 p-4 z-10 pointer-events-none">
-					<h3 className="text-xl text-ink font-bold mb-3 leading-tight group-hover:text-brand-soft transition-colors duration-300 line-clamp-2 wrap-anywhere">
-						{title}
-					</h3>
-					{(authorName || date) && (
-						<div className="flex items-center gap-3">
-							{authorData && (
+					)}
+				</div>
+				<h3 className="line-clamp-3 wrap-anywhere font-semibold text-ink text-lg leading-snug transition-colors duration-200 group-hover:text-brand-soft motion-reduce:transition-none">
+					{title}
+				</h3>
+				{(authorName || date) && (
+					<div className="mt-auto flex items-center justify-between gap-3 text-ink-2 text-sm">
+						{authorData && (
+							<span className="flex min-w-0 items-center gap-2">
 								<AuthorAvatar
 									url={authorData.data?.avatar?.url}
 									alt={authorData.data?.avatar?.alt}
 									name={authorName}
 									size={64}
-									className="size-8 border-2 border-white/20 text-xs shadow-md"
+									className="size-6 text-[0.65rem]"
 								/>
-							)}
-							<div className="flex-1 min-w-0">
-								{authorName && (
-									<span className="text-ink text-sm font-medium capitalize block truncate">
-										{authorName}
-									</span>
-								)}
-								{date && (
-									<p className="text-xs text-ink-2 font-light">{date}</p>
-								)}
-							</div>
-						</div>
-					)}
-				</div>
+								<span className="truncate capitalize">{authorName}</span>
+							</span>
+						)}
+						{date && (
+							<time className="ml-auto shrink-0 tabular-nums">{date}</time>
+						)}
+					</div>
+				)}
 			</article>
 		</a>
 	);

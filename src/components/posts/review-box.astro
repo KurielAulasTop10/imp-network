@@ -21,11 +21,12 @@ const descriptionHtml =
 ---
 
 <hr class="border-t border-rule" />
-<div class="bg-surface-2 border border-rule rounded-md p-6">
+<div class="clip-bevel bg-brand p-0.5 [--bevel:22px]">
+	<div class="clip-bevel bg-surface-2 p-6 [--bevel:21px]">
 	<div class="flex max-md:flex-col gap-6 items-center">
 		<img
 			src={cdn(cover?.url ?? undefined, 400, 0)}
-			class="rounded-md aspect-video w-full md:w-48 object-cover"
+			class="clip-bevel aspect-video w-full md:w-48 object-cover [--bevel:10px]"
 			alt={cover?.alt || ""}
 			loading="lazy"
 		/>
@@ -44,5 +45,6 @@ const descriptionHtml =
 				</div>
 			)
 		}
+	</div>
 	</div>
 </div>

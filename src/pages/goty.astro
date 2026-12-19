@@ -13,7 +13,7 @@ import { cdn } from "@/utils/cdn";
 				<div class="flex flex-col items-center text-center lg:text-left lg:items-start">
 					<h1 class="text-4xl lg:text-6xl font-black mb-6 tracking-tight text-ink">The Game Awards {new Date().getFullYear()}</h1>
 					<p class="text-xl lg:text-2xl text-ink-2 max-w-2xl leading-relaxed mb-8">O maior evento de jogos está de volta. Fique por dentro das novidades e vote no jogo que merece o prêmio mais prestigiado.</p>
-					<a href="https://thegameawards.com/" target="_blank" rel="noopener noreferrer" class="bg-brand-deep hover:bg-brand text-ink px-6 h-12 rounded-lg text-base font-bold transition-colors duration-200 ease-out inline-flex items-center gap-2">
+					<a href="https://thegameawards.com/" target="_blank" rel="noopener noreferrer" class="bg-brand-deep hover:bg-brand text-ink px-6 h-12 rounded-sm text-base font-bold transition-colors duration-200 ease-out inline-flex items-center gap-2">
 						Votar agora
 					</a>
 				</div>
@@ -25,7 +25,7 @@ import { cdn } from "@/utils/cdn";
 					<p class="text-xl text-ink-2 max-w-3xl">Não perca o maior evento da indústria de games com anúncios exclusivos e premiações</p>
 				</div>
 				<div class="relative w-full max-w-4xl group">
-					<iframe src="https://www.youtube.com/embed/LfnUQ-qKsdQ?si=kVxz6wUQprzdM0vx" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" class="w-full aspect-video rounded-xl border border-rule transform group-hover:scale-[1.02] transition-transform duration-500" allowfullscreen loading="lazy"></iframe>
+					<iframe src="https://www.youtube.com/embed/LfnUQ-qKsdQ?si=kVxz6wUQprzdM0vx" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" class="w-full aspect-video rounded-sm border border-rule transform group-hover:scale-[1.02] transition-transform duration-500" allowfullscreen loading="lazy"></iframe>
 				</div>
 			</div>
 
@@ -43,8 +43,8 @@ import { cdn } from "@/utils/cdn";
 						{ title: "Hollow Knight: Silksong", description: "Descubra um reino vasto e amaldiçoado! Explore, lute e sobreviva enquanto você ascende ao pico.", image: "https://i.ibb.co/20CYXsyF/image.png" },
 						{ title: "Kingdom Come: Deliverance II", description: "Um RPG de ação com uma história eletrizante e um vasto mundo aberto, ambientado na Europa Medieval do século XV.", image: "https://i.ibb.co/ZRjZkxZt/image.png" },
 					].map((nominee, index) => (
-						<div class="group bg-surface-2 rounded-xl p-4 border border-rule hover:border-brand transition-all duration-500 transform hover:scale-105">
-							<div class="relative overflow-hidden rounded-lg mb-4">
+						<div class="group bg-surface-2 rounded-sm p-4 border border-rule hover:border-brand transition-all duration-500 transform hover:scale-105">
+							<div class="relative overflow-hidden rounded-sm mb-4">
 								<img src={cdn(nominee.image, 0, 360)} alt={nominee.title} class="w-full h-48 object-cover transform group-hover:scale-110 transition-transform duration-500" loading="lazy" />
 								<div class="absolute top-4 right-4">
 									<span class="bg-surface/90 text-ink px-2 py-1 rounded-md text-xs font-bold tabular-nums">#{index + 1}</span>
@@ -57,10 +57,10 @@ import { cdn } from "@/utils/cdn";
 				</div>
 			</div>
 
-			<div class="text-center mt-16 p-8 bg-surface-2 rounded-xl border border-rule">
+			<div class="text-center mt-16 p-8 bg-surface-2 border border-rule border-t-2 border-t-brand">
 				<h2 class="text-2xl font-black mb-4 text-ink">Vote no jogo do ano</h2>
 				<p class="text-xl text-ink-2 mb-6 max-w-2xl mx-auto">Vote e ajude a decidir qual jogo leva o prêmio do The Game Awards {new Date().getFullYear()}</p>
-				<a href="https://thegameawards.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-brand-deep hover:bg-brand text-ink px-6 h-12 rounded-lg text-base font-bold transition-colors duration-200 ease-out">
+				<a href="https://thegameawards.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-brand-deep hover:bg-brand text-ink px-6 h-12 rounded-sm text-base font-bold transition-colors duration-200 ease-out">
 					Votar nos nomeados
 				</a>
 			</div>

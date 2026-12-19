@@ -1,5 +1,6 @@
 ---
 import SocialRow from "@/components/SocialRow.astro";
+import SectionHeading from "@/components/ui/section-heading";
 
 const sections = [
 	{ title: "Games", href: "/categoria/notícia" },
@@ -30,8 +31,8 @@ const year = new Date().getFullYear();
 <footer class="mt-16 w-full bg-surface">
 	<div aria-hidden="true" class="h-0.5 w-full bg-brand"></div>
 
-	<div class="mx-auto w-full max-w-350 px-4 py-10 md:px-6">
-		<div class="grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
+	<div class="page-wrap py-12">
+		<div class="grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)_minmax(0,14rem)] lg:gap-14">
 			<div>
 				<img
 					src="/logo.png"
@@ -41,56 +42,51 @@ const year = new Date().getFullYear();
 					loading="lazy"
 					class="h-14 w-auto object-contain"
 				/>
-				<p class="mt-4 max-w-[46ch] text-ink-2 leading-relaxed">
+				<p class="mt-4 max-w-[34ch] text-ink-2 leading-relaxed">
 					Notícias de games, animes, cinema e tecnologia — em português, sem
 					enrolação.
 				</p>
 			</div>
 
-			<div class="flex flex-col gap-7">
-				<div>
-					<p class="mb-3 border-rule border-b pb-2 text-[0.8125rem] text-ink-2">
-						Seções
-					</p>
-					<ul class="flex flex-wrap gap-x-6 gap-y-1">
-						{sections.map(({ title, href }) => (
-							<li>
-								<a
-									href={href}
-									class="flex min-h-11 items-center whitespace-nowrap text-ink-2 text-sm md:min-h-9 transition-colors duration-200 ease-out hover:text-ink focus-visible:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none"
-								>
-									{title}
-								</a>
-							</li>
-						))}
-					</ul>
-				</div>
+			<div>
+				<SectionHeading className="mb-4">Seções</SectionHeading>
+				<ul class="grid grid-cols-2 gap-x-6 sm:grid-cols-3">
+					{sections.map(({ title, href }) => (
+						<li>
+							<a
+								href={href}
+								class="flex min-h-11 items-center whitespace-nowrap text-ink-2 text-sm md:min-h-9 transition-colors duration-200 ease-out hover:text-ink focus-visible:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none"
+							>
+								{title}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
 
-				<div>
-					<p class="mb-3 border-rule border-b pb-2 text-[0.8125rem] text-ink-2">
-						Institucional
-					</p>
-					<ul class="flex flex-wrap gap-x-6 gap-y-1">
-						{institutional.map(({ title, href }) => (
-							<li>
-								<a
-									href={href}
-									class="flex min-h-11 items-center whitespace-nowrap text-ink-2 text-sm md:min-h-9 transition-colors duration-200 ease-out hover:text-ink focus-visible:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none"
-								>
-									{title}
-								</a>
-							</li>
-						))}
-					</ul>
-				</div>
+			<div>
+				<SectionHeading className="mb-4">Institucional</SectionHeading>
+				<ul class="flex flex-col">
+					{institutional.map(({ title, href }) => (
+						<li>
+							<a
+								href={href}
+								class="flex min-h-11 items-center whitespace-nowrap text-ink-2 text-sm md:min-h-9 transition-colors duration-200 ease-out hover:text-ink focus-visible:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none"
+							>
+								{title}
+							</a>
+						</li>
+					))}
+				</ul>
 			</div>
 		</div>
 	</div>
 
 	<div class="border-rule border-t">
-		<div class="mx-auto flex w-full max-w-350 flex-col-reverse items-start gap-4 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
-			<p class="text-ink-2 text-xs tabular-nums flex gap-1">
-				© {year} Império Network · Desenvolvido por
+		<div class="page-wrap flex flex-col-reverse items-start gap-4 py-4 md:flex-row md:items-center md:justify-between">
+			<p class="flex flex-wrap gap-x-1.5 text-ink-2 text-xs tabular-nums">
+				<span>© {year} Império Network.</span>
+				<span>Desenvolvido por</span>
 				<a
 					href="https://kurieldev.vercel.app"
 					target="_blank"

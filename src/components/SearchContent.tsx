@@ -42,8 +42,8 @@ export default function SearchContent() {
 	}, [q, currentPage]);
 
 	return (
-		<div className="mx-auto mt-10 w-full max-w-350 px-5">
-			<h1 className="mb-6 font-bold text-3xl text-ink wrap-anywhere">
+		<div className="page-wrap mt-10">
+			<h1 className="title-imperial mb-6 font-bold text-3xl text-ink wrap-anywhere">
 				{q ? (
 					<>
 						Resultados para <span className="text-brand-soft">“{q}”</span>

@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 @plugin 'tailwindcss-animate';
 @custom-variant dark (&:is(class *));
 
@@ -24,6 +23,48 @@
 	--radius-lg: var(--radius);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-sm: calc(var(--radius) - 4px);
+}
+
+@utility page-wrap {
+	margin-inline: auto;
+	width: 100%;
+	max-width: 87.5rem;
+	padding-inline: 1rem;
+	@media (min-width: 48rem) {
+		padding-inline: 1.5rem;
+	}
+}
+
+@utility clip-crown {
+	--crown: 24px;
+	clip-path: polygon(0 0, 22% var(--crown), 50% 0, 78% var(--crown), 100% 0, 100% 100%, 0 100%);
+}
+
+@utility clip-bevel {
+	--bevel: 14px;
+	clip-path: polygon(var(--bevel) 0, 100% 0, 100% calc(100% - var(--bevel)), calc(100% - var(--bevel)) 100%, 0 100%, 0 var(--bevel));
+}
+
+@utility clip-pennant {
+	clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%);
+}
+
+@utility band-crown {
+	height: 8px;
+	background: var(--color-brand);
+	mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+}
+
+@utility title-imperial {
+	&::after {
+		content: "";
+		display: block;
+		margin-top: 0.75rem;
+		height: 8px;
+		width: 4.5rem;
+		background: var(--color-brand);
+		mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 0 / 16px 100%;
+	}
 }
 
 @layer base {
@@ -181,7 +222,7 @@ audio::-webkit-media-controls-volume-slider {
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-ring: var(--sidebar-ring);
 	--font-heading: var(--font-sans);
-	--font-sans: 'Geist Variable', sans-serif;
+	--font-sans: 'Rubik', ui-sans-serif, system-ui, sans-serif;
 	--radius-2xl: calc(var(--radius) * 1.8);
 	--radius-3xl: calc(var(--radius) * 2.2);
 	--radius-4xl: calc(var(--radius) * 2.6);

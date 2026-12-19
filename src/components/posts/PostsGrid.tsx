@@ -3,6 +3,7 @@
 import { type CSSProperties, useRef } from "react";
 import { RiArrowLeftSLine, RiArrowRightSLine } from "react-icons/ri";
 import PostCard from "@/components/posts/PostCard";
+import PostRow from "@/components/posts/post-row";
 import PostsGridSkeleton from "@/components/posts/posts-grid-skeleton";
 import type { AuthorDocument, PostDocument } from "@/prismicio-types";
 
@@ -13,6 +14,7 @@ interface PostsGridProps {
 	onPageChange: (page: number) => void;
 	authorsMap: Map<string, AuthorDocument>;
 	isLoading?: boolean;
+	layout?: "grid" | "list";
 }
 
 const ELLIPSIS = "…";
@@ -50,6 +52,7 @@ export default function PostsGrid({
 	onPageChange,
 	authorsMap,
 	isLoading,
+	layout = "grid",
 }: PostsGridProps) {
 	const topRef = useRef<HTMLElement>(null);
 
@@ -79,7 +82,13 @@ export default function PostsGrid({
 			{isLoading ? (
 				<PostsGridSkeleton />
 			) : posts.length >= 1 ? (
-				<div className="grid w-full grid-cols-1 gap-x-4 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
+				<div
+					className={
+						layout === "list"
+							? "grid w-full grid-cols-1 gap-y-6"
+							: "grid w-full grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-2 xl:grid-cols-3"
+					}
+				>
 					{posts.map(
 						(post, index) =>
 							post && (
@@ -88,7 +97,11 @@ export default function PostsGrid({
 									className="post-enter"
 									style={{ "--i": Math.min(index, 5) } as CSSProperties}
 								>
-									<PostCard post={post} authorData={getAuthorData(post)} />
+									{layout === "list" ? (
+										<PostRow post={post} authorData={getAuthorData(post)} />
+									) : (
+										<PostCard post={post} authorData={getAuthorData(post)} />
+									)}
 								</div>
 							),
 					)}
@@ -138,7 +151,7 @@ export default function PostsGrid({
 										aria-current={page === currentPage ? "page" : undefined}
 										className={`flex size-11 cursor-pointer items-center justify-center border text-sm tabular-nums transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none ${
 											page === currentPage
-												? "border-brand-deep bg-brand-deep font-semibold text-ink"
+												? "border-brand bg-brand font-semibold text-ink"
 												: "border-rule text-ink-2 hover:border-brand hover:text-ink"
 										}`}
 									>

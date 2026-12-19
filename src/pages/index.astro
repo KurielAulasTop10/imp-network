@@ -35,25 +35,19 @@ const showSgfBanner = daysUntilSgf >= 0 && daysUntilSgf <= 30;
 <BaseLayout title="Império Network">
 	<Snow />
 	<h1 class="sr-only">Império Network — notícias de games, animes, cinema e tecnologia</h1>
-	<div class="grid grid-cols-1 lg:grid-cols-5 w-full items-start mt-5 md:mt-10 px-2 md:px-5 gap-10">
-		<div class="w-full lg:col-span-4">
+	<div class="page-wrap mt-6 grid grid-cols-1 items-start gap-10 md:mt-10 xl:grid-cols-[minmax(0,1fr)_20rem]">
+		<div class="flex min-w-0 flex-col gap-10">
 			{
 				showSgfBanner && (
-					<a href="/summer-game-fest" class="block mb-8 group">
-						<div class="bg-surface-2 border border-rule rounded-xl p-6 hover:border-brand transition-colors duration-200">
-							<div class="flex items-center gap-4 flex-col sm:flex-row text-center sm:text-left">
-								<div class="size-12 shrink-0 rounded-lg bg-surface border border-rule flex items-center justify-center">
-									<svg class="size-6 text-ink-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-										<path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
-										<path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-									</svg>
+					<a href="/summer-game-fest" class="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-soft">
+						<div class="clip-bevel bg-brand p-0.5 [--bevel:18px]">
+							<div class="clip-bevel flex flex-col items-center gap-4 bg-surface-2 p-6 text-center [--bevel:17px] sm:flex-row sm:text-left">
+								<div class="min-w-0 flex-1">
+									<p class="text-ink-2 text-sm">Evento em {daysUntilSgf} dias</p>
+									<h2 class="mt-1 font-bold text-ink text-xl transition-colors duration-200 group-hover:text-brand-soft motion-reduce:transition-none">Summer Game Fest 2026</h2>
+									<p class="mt-1 text-ink-2">O maior evento de anúncios de jogos está prestes a começar. Fique por dentro de tudo.</p>
 								</div>
-								<div class="flex-1">
-									<p class="text-sm font-bold text-ink-2 flex items-center justify-center sm:justify-start gap-2"><span class="size-1.5 rounded-full bg-brand"></span>Evento em {daysUntilSgf} dias</p>
-									<h2 class="text-xl font-bold text-ink mt-1 group-hover:text-brand-soft transition-colors duration-200">Summer Game Fest 2026</h2>
-									<p class="text-ink-2 mt-1">O maior evento de anúncios de jogos está prestes a começar. Fique por dentro de tudo.</p>
-								</div>
-								<div class="bg-brand-deep group-hover:bg-brand text-ink px-6 py-3 rounded-lg font-bold transition-colors duration-200 shrink-0">
+								<div class="clip-pennant shrink-0 bg-brand-deep py-3 pr-8 pl-6 font-semibold text-ink transition-colors duration-200 group-hover:bg-brand motion-reduce:transition-none">
 									Ver programação
 								</div>
 							</div>

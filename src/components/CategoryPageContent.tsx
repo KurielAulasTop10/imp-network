@@ -19,7 +19,7 @@ interface CategoryPageContentProps {
 const chipClass = (active: boolean) =>
 	`flex min-h-11 cursor-pointer items-center border px-3 text-sm transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none ${
 		active
-			? "border-brand-deep bg-brand-deep font-semibold text-ink"
+			? "border-brand bg-brand font-semibold text-ink"
 			: "border-rule text-ink-2 hover:border-brand hover:text-ink"
 	}`;
 

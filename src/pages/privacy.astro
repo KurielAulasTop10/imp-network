@@ -6,11 +6,11 @@ import { RiCustomerService2Line, RiFileList3Line, RiMailLine, RiShieldKeyholeLin
 <BaseLayout title="Política de Privacidade">
 	<div class="flex flex-col gap-8 mt-8 max-w-4xl mx-auto px-6 lg:px-0">
 		<div class="mb-2">
-			<h1 class="text-3xl md:text-4xl font-bold text-ink">Privacy Policy</h1>
+			<h1 class="title-imperial text-3xl md:text-4xl font-bold text-ink">Privacy Policy</h1>
 			<p class="text-ink-2 text-lg">Last updated: March 09, 2024</p>
 		</div>
 
-		<div class="bg-surface-2 rounded-xl p-6 md:p-8 border border-rule">
+		<div class="bg-surface-2 p-6 md:p-8 border border-rule border-t-2 border-t-brand">
 			<p class="text-lg leading-relaxed text-ink-2 mb-4">
 				This Privacy Policy describes Our policies and procedures on the
 				collection, use and disclosure of Your information when You use the
@@ -24,7 +24,7 @@ import { RiCustomerService2Line, RiFileList3Line, RiMailLine, RiShieldKeyholeLin
 			</p>
 		</div>
 
-		<div class="bg-surface-2 rounded-xl p-6 md:p-8 border border-rule">
+		<div class="bg-surface-2 p-6 md:p-8 border border-rule border-t-2 border-t-brand">
 			<h2 class="text-2xl font-bold text-ink mb-6 flex items-center gap-3">
 				<RiFileList3Line className="text-brand-soft" />
 				Interpretation and Definitions
@@ -100,9 +100,9 @@ import { RiCustomerService2Line, RiFileList3Line, RiMailLine, RiShieldKeyholeLin
 							},
 						].map((item) => (
 							<div
-								class="flex gap-3 p-3 bg-surface rounded-lg"
+								class="flex gap-3 p-3 bg-surface rounded-sm"
 							>
-								<div class="w-2 h-2 bg-brand rounded-full mt-2 shrink-0" />
+								<div class="size-2 bg-brand rotate-45 mt-2 shrink-0" />
 								<div>
 									<strong class="text-ink">{item.term}</strong>{" "}
 									<span class="text-ink-2 ml-1">
@@ -116,7 +116,7 @@ import { RiCustomerService2Line, RiFileList3Line, RiMailLine, RiShieldKeyholeLin
 			</div>
 		</div>
 
-		<div class="bg-surface-2 rounded-xl p-6 md:p-8 border border-rule">
+		<div class="bg-surface-2 p-6 md:p-8 border border-rule border-t-2 border-t-brand">
 			<h2 class="text-2xl font-bold text-ink mb-6 flex items-center gap-3">
 				<RiShieldKeyholeLine className="text-brand-soft" />
 				Collecting and Using Your Personal Data
@@ -184,7 +184,7 @@ import { RiCustomerService2Line, RiFileList3Line, RiMailLine, RiShieldKeyholeLin
 								},
 							].map((item) => (
 								<div
-									class="p-4 bg-surface rounded-lg"
+									class="p-4 bg-surface rounded-sm"
 								>
 									<strong class="text-ink">{item.title}</strong>
 									<p class="text-ink-2 mt-1">{item.description}</p>
@@ -214,9 +214,9 @@ import { RiCustomerService2Line, RiFileList3Line, RiMailLine, RiShieldKeyholeLin
 							"For other purposes: We may use Your information for other purposes, such as data analysis.",
 						].map((purpose) => (
 							<div
-								class="flex gap-3 p-3 bg-surface rounded-lg"
+								class="flex gap-3 p-3 bg-surface rounded-sm"
 							>
-								<div class="w-2 h-2 bg-brand rounded-full mt-2 shrink-0" />
+								<div class="size-2 bg-brand rotate-45 mt-2 shrink-0" />
 								<span class="text-ink-2">{purpose}</span>
 							</div>
 						))}
@@ -225,7 +225,7 @@ import { RiCustomerService2Line, RiFileList3Line, RiMailLine, RiShieldKeyholeLin
 			</div>
 		</div>
 
-		<div class="bg-surface-2 rounded-xl p-6 md:p-8 border border-rule">
+		<div class="bg-surface-2 p-6 md:p-8 border border-rule border-t-2 border-t-brand">
 			<h2 class="text-2xl font-bold text-ink mb-6 flex items-center gap-3">
 				<RiCustomerService2Line className="text-brand-soft" />
 				Contact Us
@@ -237,14 +237,14 @@ import { RiCustomerService2Line, RiFileList3Line, RiMailLine, RiShieldKeyholeLin
 			<a
 				href="mailto:imperiogames2019@gmail.com"
 				target="_blank"
-				class="inline-flex items-center gap-2 bg-brand-deep hover:bg-brand text-ink px-6 py-3 rounded-xl font-medium transition-colors duration-200 ease-out"
+				class="inline-flex items-center gap-2 bg-brand-deep hover:bg-brand text-ink px-6 py-3 rounded-sm font-medium transition-colors duration-200 ease-out"
 			>
 				<RiMailLine />
 				imperiogames2019@gmail.com
 			</a>
 		</div>
 
-		<div class="text-center mt-2 p-8 bg-surface-2 rounded-xl border border-rule">
+		<div class="text-center mt-2 p-8 bg-surface-2 border border-rule border-t-2 border-t-brand">
 			<h2 class="text-2xl font-bold text-ink mb-4">
 				Your privacy matters
 			</h2>

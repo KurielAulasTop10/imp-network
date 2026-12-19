@@ -6,7 +6,7 @@ export default function PostsGridSkeleton() {
 	return (
 		<div
 			role="status"
-			className="grid w-full grid-cols-1 gap-x-4 gap-y-10 md:grid-cols-2 xl:grid-cols-3"
+			className="grid w-full grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-2 xl:grid-cols-3"
 		>
 			{SKELETON_KEYS.map((key) => (
 				<PostCardSkeleton key={key} />

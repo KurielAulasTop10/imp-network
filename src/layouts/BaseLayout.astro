@@ -78,7 +78,7 @@ const jsonLdBlocks = jsonLd ? [...baseJsonLd, ...(Array.isArray(jsonLd) ? jsonLd
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={isCustomImage ? image : "/logo.png"} />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap"
 			rel="stylesheet"
 		/>
 		<title>{pageTitle}</title>
@@ -94,7 +94,7 @@ const jsonLdBlocks = jsonLd ? [...baseJsonLd, ...(Array.isArray(jsonLd) ? jsonLd
 			))
 		}
 	</head>
-	<body class="bg-surface text-ink relative mx-auto flex w-full flex-col" style="font-family: 'Rubik', sans-serif">
+	<body class="bg-surface text-ink relative mx-auto flex w-full flex-col">
 		<Header client:idle />
 		<div class="mx-auto mt-2 w-fit">
 			<ins class="adsbygoogle"
@@ -118,7 +118,7 @@ const jsonLdBlocks = jsonLd ? [...baseJsonLd, ...(Array.isArray(jsonLd) ? jsonLd
 				data-full-width-responsive="true"
 			></ins>
 		</div>
-		<div class="fixed bottom-12 right-10">
+		<div class="fixed right-6 bottom-8 md:right-10 md:bottom-12">
 			<ScrollUpButton />
 		</div>
 		<Footer />

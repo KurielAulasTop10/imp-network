@@ -1,5 +1,5 @@
 ---
-import Icon from "@/components/ui/icon.astro";
+import CrownIcon from "@/components/ui/crown-icon";
 import type { PostHeading } from "@/utils/extract-headings";
 
 interface Props {
@@ -14,15 +14,15 @@ const { headings } = Astro.props;
 		<nav aria-label="Neste artigo" class="my-6 border border-rule bg-surface-2">
 			<details class="group" open={headings.length <= 6}>
 				<summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 text-ink text-sm font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-soft [&::-webkit-details-marker]:hidden">
-					<Icon name="ListUnordered" class="size-4 text-brand-soft" />
+					<CrownIcon className="size-4 text-brand" />
 					Neste artigo
 				</summary>
-				<ol class="m-0 flex list-none flex-col border-rule border-t p-0">
+				<ol class="m-0 flex list-[upper-roman] flex-col border-rule border-t py-1 pr-0 pl-10 marker:font-semibold marker:text-brand-soft">
 					{headings.map((h) => (
-						<li class={h.level === 3 ? "pl-4" : undefined}>
+						<li class={h.level === 3 ? "ml-4 list-[lower-alpha]" : undefined}>
 							<a
 								href={`#${h.id}`}
-								class="flex min-h-10 items-center border-transparent border-l-2 px-4 text-ink-2 text-sm transition-colors duration-200 ease-out hover:border-brand hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none"
+								class="flex min-h-10 items-center pr-4 pl-2 text-ink-2 text-sm transition-colors duration-200 ease-out hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-soft motion-reduce:transition-none"
 							>
 								{h.text}
 							</a>

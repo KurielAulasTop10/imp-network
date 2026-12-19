@@ -1,4 +1,5 @@
 ---
+import SectionHeading from "@/components/ui/section-heading";
 import PostCard from "@/components/posts/post-card.astro";
 import type { AuthorDocument, PostDocument } from "@/prismicio-types";
 
@@ -12,10 +13,8 @@ const { posts } = Astro.props;
 {
 	posts.length > 0 && (
 		<section aria-labelledby="leia-tambem" class="w-full">
-			<h2 id="leia-tambem" class="mb-4 border-rule border-b pb-2 font-semibold text-ink-2 text-[0.8125rem]">
-				Leia também
-			</h2>
-			<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+			<SectionHeading id="leia-tambem" className="mb-5">Leia também</SectionHeading>
+			<div class="grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-3">
 				{posts.map((post) => {
 					const linked = post.data.author as unknown as AuthorDocument | null;
 					return <PostCard post={post} authorData={linked?.uid && linked.data ? linked : null} />;
